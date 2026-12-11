@@ -1,1333 +1,1615 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Madhu Gollapudi</title>
+    <title>Madhusudhana Rao Gollapudi — Technology &amp; Engineering Executive</title>
     <meta name="description" content="Madhusudhana Rao Gollapudi is a global technology and engineering executive with 30+ years leading product innovation, architectural transformation, AI platforms and GCCs.">
-    <meta property="og:title" content="Madhu Gollapudi">
+    <meta property="og:title" content="Madhusudhana Rao Gollapudi — Technology &amp; Engineering Executive">
     <meta property="og:description" content="Global technology executive: product innovation, enterprise architecture, AI platforms and GCC leadership across financial services, insurance and healthcare.">
     <meta property="og:url" content="https://madhugollapudi.com">
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        (() => {
+            try {
+                const saved = localStorage.getItem('theme');
+                const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', saved || preferred);
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    document.documentElement.classList.add('has-reveal');
+                }
+            } catch {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        :root {
-            --bg:         #0f1117;
-            --bg2:        #181c27;
-            --surface:    rgba(255,255,255,0.04);
-            --surface2:   rgba(255,255,255,0.07);
-            --border:     rgba(255,255,255,0.09);
-            --accent:     #c9a84c;
-            --accent2:    #e2c97e;
-            --green:      #52c07e;
-            --text:       #dde3ee;
-            --light:      #8fa0b8;
-            --muted:      #4e5f73;
-            --nav-bg:        rgba(15,17,23,0.82);
-            --nav-bg-scroll: rgba(15,17,23,0.97);
+        :root,
+        [data-theme="dark"] {
+            --bg: #191512;
+            --bg-2: #1d1916;
+            --surface: #231f1c;
+            --surface-hover: #2a2623;
+            --ink: #F0EFED;
+            --ink-2: #DCDAD6;
+            --mute: #AAA7A2;
+            --accent: #82A8C5;
+            --accent-soft: rgba(130, 168, 197, 0.12);
+            --line: rgba(240, 239, 237, 0.08);
+            --line-2: rgba(130, 168, 197, 0.34);
+            --btn-bg: #82A8C5;
+            --btn-ink: #191512;
+            --btn-hover: #97b9d3;
+            --nav-bg: rgba(25, 21, 18, 0.72);
+            --drawer-bg: rgba(25, 21, 18, 0.76);
+            --shadow: none;
+            --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --radius: 14px;
         }
 
         [data-theme="light"] {
-            --bg:         #fdf8ef;
-            --bg2:        #f5ede0;
-            --surface:    rgba(0,0,0,0.03);
-            --surface2:   rgba(0,0,0,0.06);
-            --border:     rgba(0,0,0,0.10);
-            --accent:     #9a6b1f;
-            --accent2:    #b5831e;
-            --green:      #2d7a4f;
-            --text:       #1c2333;
-            --light:      #4a5668;
-            --muted:      #8b9aac;
-            --nav-bg:        rgba(253,248,239,0.88);
-            --nav-bg-scroll: rgba(253,248,239,0.98);
+            --bg: #F3F6F2;
+            --bg-2: #FFFFFF;
+            --surface: #FFFFFF;
+            --surface-hover: #F9FBF8;
+            --ink: #1D3028;
+            --ink-2: #31473D;
+            --mute: #68786D;
+            --accent: #39765B;
+            --accent-soft: rgba(57, 118, 91, 0.09);
+            --line: #DCE5DC;
+            --line-2: rgba(57, 118, 91, 0.42);
+            --btn-bg: #39765B;
+            --btn-ink: #FFFFFF;
+            --btn-hover: #2E604A;
+            --nav-bg: rgba(243, 246, 242, 0.78);
+            --drawer-bg: rgba(243, 246, 242, 0.80);
+            --shadow: 0 10px 30px -14px rgba(29, 48, 40, 0.08);
         }
 
-        html { scroll-behavior: smooth; }
+        html { font-size: 16px; overscroll-behavior-y: none; }
 
         body {
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: var(--sans);
             background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
+            color: var(--ink);
+            line-height: 1.68;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        /* ─── NAV ─── */
-        nav {
-            position: fixed;
-            top: 0; width: 100%;
+        a { color: inherit; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+        }
+
+        /* Consistent quiet card vs elevated highlighted card */
+        .card {
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .card-highlight,
+        .portrait-card,
+        .kpi-bar {
+            background: var(--surface);
+            border-color: var(--line-2);
+        }
+        .card-highlight {
+            border-left: 3px solid var(--accent);
+        }
+
+        [data-theme="light"] .card {
+            background: var(--surface);
+        }
+        [data-theme="light"] .card-highlight,
+        [data-theme="light"] .portrait-card,
+        [data-theme="light"] .kpi-bar {
+            background: var(--surface);
+        }
+        .navbar {
+            position: sticky;
+            top: 0;
             z-index: 100;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             background: var(--nav-bg);
-            border-bottom: 1px solid var(--border);
-            transition: background 0.3s;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
         }
-        .nav-logo {
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--text);
-            text-decoration: none;
-            letter-spacing: -0.02em;
-        }
-        .nav-logo span { color: var(--accent); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a {
-            color: var(--light);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover { color: var(--accent); }
-
-        /* ─── HERO ─── */
-        #hero {
-            min-height: 100vh;
+        .nav-inner {
             display: flex;
             align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 7rem 2rem 5rem;
-            text-align: center;
-            overflow: hidden;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 0.85rem;
+            padding-bottom: 0.85rem;
         }
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            pointer-events: none;
+        .brand-mark {
+            text-decoration: none;
+            font-family: var(--display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
         }
-        .orb-1 { width: 560px; height: 560px; background: rgba(201,168,76,0.10); top: -120px; left: -120px; }
-        .orb-2 { width: 420px; height: 420px; background: rgba(226,201,126,0.07); bottom: -60px; right: -60px; }
-        .orb-3 { width: 300px; height: 300px; background: rgba(82,192,126,0.05); top: 55%; left: 55%; transform: translate(-50%,-50%); }
+        .nav-right { display: flex; align-items: center; gap: 0.35rem; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 0.2rem;
+            margin-right: 0.5rem;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--mute);
+            text-decoration: none;
+            padding: 0.4rem 0.72rem;
+            border-radius: 8px;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+        .nav-links a:hover { color: var(--ink); background: var(--accent-soft); }
 
-        .hero-content { max-width: 820px; position: relative; z-index: 1; }
-
-        .hero-badge {
+        .icon-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: rgba(79,142,247,0.1);
-            border: 1px solid rgba(79,142,247,0.28);
-            color: var(--accent);
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.4rem 1rem;
-            border-radius: 100px;
-            margin-bottom: 1.75rem;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease;
         }
-        .hero-badge::before {
-            content: '';
-            width: 6px; height: 6px;
-            background: var(--accent);
-            border-radius: 50%;
-            animation: blink 2s infinite;
-        }
-        @keyframes blink {
-            0%,100% { opacity: 1; }
-            50%      { opacity: 0.25; }
-        }
+        .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .icon-btn svg { width: 20px; height: 20px; }
+        .hidden { display: none !important; }
+        .mobile-menu-btn { display: none; }
 
-        h1 {
-            font-size: clamp(2.6rem, 6vw, 4.75rem);
-            font-weight: 800;
-            line-height: 1.08;
-            letter-spacing: -0.035em;
-            margin-bottom: 1rem;
-            background: linear-gradient(140deg, var(--text) 30%, var(--muted) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        /* ─── HERO ─── */
+        .hero {
+            padding: clamp(2.75rem, 5vw, 4.25rem) 0 clamp(2.5rem, 4vw, 3.5rem);
         }
-        .hero-title {
-            font-size: clamp(1rem, 2.5vw, 1.25rem);
-            color: var(--light);
-            font-weight: 400;
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+            gap: clamp(2rem, 4.5vw, 4rem);
+            align-items: center;
+        }
+        h1 {
+            font-family: var(--display);
+            font-size: clamp(2.5rem, 4.8vw, 4rem);
+            font-weight: 700;
+            line-height: 1.04;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.95rem;
+        }
+        .hero-positioning {
+            font-family: var(--display);
+            font-size: clamp(1.1rem, 1.9vw, 1.32rem);
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1.4;
+            margin-bottom: 1.1rem;
+        }
+        .hero-bio {
+            font-size: 1.05rem;
+            color: var(--ink-2);
+            max-width: 60ch;
+            line-height: 1.72;
             margin-bottom: 1.25rem;
         }
-        .hero-title strong { color: var(--accent); font-weight: 600; }
-
-        .hero-desc {
-            font-size: 1.05rem;
-            color: var(--muted);
-            max-width: 580px;
-            margin: 0 auto 2.75rem;
-            line-height: 1.8;
+        .hero-credentials {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--mute);
+            line-height: 1.65;
+            padding-left: 0.9rem;
+            border-left: 2px solid var(--accent);
+            margin-bottom: 1.85rem;
+            max-width: 62ch;
         }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 
-        .hero-stats {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 2rem;
-            margin-bottom: 2.75rem;
-            flex-wrap: wrap;
-        }
-        .stat { text-align: center; }
-        .stat-num {
-            display: block;
-            font-size: 1.85rem;
-            font-weight: 800;
-            color: var(--text);
-            letter-spacing: -0.04em;
-        }
-        .stat-label {
-            font-size: 0.7rem;
-            color: var(--muted);
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        .stat-divider { width: 1px; height: 40px; background: var(--border); }
-
-        .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-
-        /* ─── BUTTONS ─── */
         .btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.75rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
+            gap: 0.45rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-family: var(--display);
+            font-size: 0.95rem;
+            font-weight: 700;
             text-decoration: none;
-            transition: all 0.2s;
-            cursor: pointer;
-            border: none;
-            font-family: inherit;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
-        .btn-primary {
-            background: var(--accent);
-            color: #fff;
-            box-shadow: 0 0 24px rgba(79,142,247,0.35);
+        .btn-primary { background: var(--btn-bg); color: var(--btn-ink); border: 1px solid var(--btn-bg); }
+        .btn-primary:hover { background: var(--btn-hover); border-color: var(--btn-hover); transform: translateY(-1px); }
+        .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
+        .btn-secondary:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+
+        /* ─── SIGNATURE EFFECTS: 1. STAGGERED HERO ENTRANCE ─── */
+        @keyframes heroRise {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .btn-primary:hover {
-            background: #6ba3fa;
-            box-shadow: 0 0 36px rgba(79,142,247,0.52);
-            transform: translateY(-1px);
+        @keyframes heroMediaReveal {
+            from { opacity: 0; transform: translateY(20px) scale(0.975); clip-path: inset(0 0 10% 0 round var(--radius)); }
+            to { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0 round var(--radius)); }
         }
-        .btn-secondary {
-            background: var(--surface2);
-            color: var(--text);
-            border: 1px solid var(--border);
+        @keyframes heroPortraitImg {
+            from { transform: scale(1.07); }
+            to { transform: scale(1); }
         }
-        .btn-secondary:hover {
-            background: rgba(255,255,255,0.1);
-            border-color: rgba(255,255,255,0.14);
-            transform: translateY(-1px);
+        .hero-grid h1 { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0ms both; }
+        .hero-positioning { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 80ms both; }
+        .hero-bio { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
+        .hero-credentials { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 220ms both; }
+        .hero-ctas { animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) 290ms both; }
+        .kpi-bar { animation: heroRise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 360ms both; }
+        .org-section { animation: heroRise 0.78s cubic-bezier(0.16, 1, 0.3, 1) 430ms both; }
+
+        .portrait-card {
+            overflow: hidden;
+            max-width: 370px;
+            justify-self: end;
+            width: 100%;
+            border-color: var(--line-2);
+            animation: heroMediaReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+        }
+        .portrait-frame {
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+        }
+        .portrait-card img {
+            width: 100%;
+            aspect-ratio: 4 / 4.2;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transform: scale(var(--portrait-scale, 1)) translateY(var(--portrait-y, 0px));
+            transition: transform 0.12s linear;
+            animation: heroPortraitImg 1s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+            will-change: transform;
         }
 
-        /* ─── SECTION WRAPPER ─── */
-        .section-wrap {
-            padding: 5rem 2rem;
-            max-width: 1020px;
-            margin: 0 auto;
+        /* ─── SIGNATURE EFFECTS: 2. EDITORIAL SCROLL REVEALS ─── */
+        html.has-reveal [data-reveal] {
+            opacity: 0;
+            transform: translateY(20px);
+            transition:
+                opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                clip-path 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+                border-color 0.25s ease,
+                background-color 0.2s ease;
         }
-        .section-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.13em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.65rem;
+        html.has-reveal [data-reveal="media"] {
+            clip-path: inset(0 0 9% 0 round var(--radius));
+            transform: translateY(24px) scale(0.985);
         }
-        .section-title {
-            font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+        html.has-reveal [data-reveal="fade"] {
+            transform: none;
+        }
+        html.has-reveal [data-reveal].is-revealed {
+            opacity: 1;
+            transform: none;
+        }
+        html.has-reveal [data-reveal="media"].is-revealed {
+            clip-path: inset(0 0 0 0 round var(--radius));
+        }
+
+        /* ─── SIGNATURE EFFECTS: 3. STICKY-SECTION STORYTELLING (DESKTOP) ─── */
+        .story-rail { display: none; }
+        @media (min-width: 981px) {
+            .story-grid {
+                display: grid;
+                grid-template-columns: minmax(250px, 0.68fr) minmax(0, 1.32fr);
+                gap: clamp(2rem, 4.5vw, 4rem);
+                align-items: start;
+            }
+            .story-aside {
+                position: sticky;
+                top: 5.5rem;
+            }
+            .story-aside .section-lead {
+                margin-bottom: 1.5rem;
+            }
+            .story-rail {
+                padding-top: 1.15rem;
+                border-top: 1px solid var(--line);
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .story-step-meta {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 0.75rem;
+                font-family: var(--mono);
+                font-size: 0.72rem;
+                font-weight: 600;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--accent);
+            }
+            .story-step-title {
+                font-family: var(--display);
+                font-size: 0.96rem;
+                font-weight: 600;
+                color: var(--ink);
+                line-height: 1.35;
+            }
+            .story-progress-track {
+                width: 100%;
+                height: 2px;
+                border-radius: 999px;
+                background: var(--line);
+                overflow: hidden;
+                margin-top: 0.25rem;
+            }
+            .story-progress-fill {
+                height: 100%;
+                width: var(--story-progress, 20%);
+                background: var(--accent);
+                border-radius: 999px;
+                transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            .story-grid .timeline-item {
+                grid-template-columns: 168px minmax(0, 1fr);
+                gap: 0.65rem 1.5rem;
+            }
+            .story-grid .insights-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .story-grid .insights-list,
+            .story-grid .timeline,
+            .story-grid .edu-bar {
+                min-width: 0;
+            }
+            .story-aside .filter-tabs {
+                flex-wrap: wrap;
+            }
+        }
+        .portrait-caption { padding: 1rem 1.2rem; }
+        .portrait-name { font-family: var(--display); font-weight: 700; font-size: 0.98rem; }
+        .portrait-role { font-size: 0.84rem; color: var(--mute); margin-top: 0.12rem; }
+
+        /* ─── UNIFIED KPI BAR ─── */
+        .kpi-bar {
+            margin-top: 2.75rem;
+            border-color: var(--line-2);
+            border-top: 2px solid var(--accent);
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .kpi-item {
+            padding: 1.15rem 1.1rem;
+            border-right: 1px solid var(--line);
+        }
+        .kpi-item:last-child { border-right: none; }
+        .kpi-num {
+            display: block;
+            font-family: var(--display);
+            font-size: clamp(1.32rem, 1.85vw, 1.75rem);
             font-weight: 700;
             letter-spacing: -0.03em;
-            margin-bottom: 0.85rem;
-        }
-        .section-desc {
-            color: var(--light);
-            max-width: 620px;
-            line-height: 1.8;
-            margin-bottom: 3rem;
-        }
-        .section-desc a { color: var(--accent); text-decoration: none; }
-        .section-desc a:hover { text-decoration: underline; }
-
-        /* ─── DIVIDER ─── */
-        .divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border), transparent);
-            margin: 0 2rem;
-        }
-
-        /* ─── ABOUT ─── */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 4rem;
-            align-items: start;
-        }
-        .about-text p {
-            color: var(--light);
-            line-height: 1.85;
-            margin-bottom: 1.2rem;
-        }
-        .about-text p:last-child { margin-bottom: 0; }
-
-        .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
-        .tag {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--light);
-            font-size: 0.78rem;
-            font-weight: 500;
-            padding: 0.3rem 0.8rem;
-            border-radius: 100px;
-        }
-
-        .about-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            position: sticky;
-            top: 5.5rem;
-        }
-        .photo-placeholder {
-            width: 100%;
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, rgba(79,142,247,0.12), rgba(167,139,250,0.12));
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            color: var(--muted);
-            font-size: 0.78rem;
-            text-align: center;
-            padding: 1.5rem;
-        }
-        .photo-placeholder .icon { font-size: 2.75rem; opacity: 0.35; }
-        /* If you add a real photo, replace .photo-placeholder with an <img> tag */
-
-        .about-card-body { padding: 1.25rem; }
-        .about-card-body .name { font-weight: 700; font-size: 1rem; margin-bottom: 0.2rem; }
-        .about-card-body .role { color: var(--muted); font-size: 0.82rem; }
-
-        .social-links { display: flex; gap: 0.6rem; margin-top: 1rem; }
-        .social-link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px; height: 34px;
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--light);
-            text-decoration: none;
-            font-size: 0.78rem;
-            font-weight: 700;
-            transition: all 0.2s;
-        }
-        .social-link:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-        /* ─── PUBLICATIONS ─── */
-        .pub-list { display: flex; flex-direction: column; gap: 0.875rem; }
-        .pub-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: all 0.2s;
-        }
-        .pub-card:hover {
-            background: var(--surface2);
-            border-color: rgba(79,142,247,0.3);
-            transform: translateX(4px);
-        }
-        .pub-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 1rem;
-            margin-bottom: 0.45rem;
-        }
-        .pub-title { font-weight: 600; font-size: 0.975rem; line-height: 1.45; color: var(--text); }
-        .pub-year {
-            font-size: 0.78rem;
-            color: var(--muted);
+            line-height: 1.1;
             white-space: nowrap;
-            font-weight: 500;
-            padding: 0.2rem 0.55rem;
-            background: var(--surface2);
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            flex-shrink: 0;
         }
-        .pub-authors { font-size: 0.83rem; color: var(--muted); margin-bottom: 0.45rem; }
-        .pub-venue {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.78rem;
-            color: var(--accent2);
-            font-weight: 600;
-        }
-        .pub-links { display: flex; gap: 0.5rem; margin-top: 0.85rem; flex-wrap: wrap; }
-        .pub-link {
-            font-size: 0.74rem;
-            color: var(--accent);
-            text-decoration: none;
-            padding: 0.22rem 0.65rem;
-            background: rgba(79,142,247,0.08);
-            border: 1px solid rgba(79,142,247,0.2);
-            border-radius: 6px;
-            transition: all 0.2s;
-            font-weight: 600;
-        }
-        .pub-link:hover { background: rgba(79,142,247,0.18); border-color: rgba(79,142,247,0.4); }
-
-        /* ─── PRESS ─── */
-        .press-grid {
-            columns: 3;
-            column-gap: 1rem;
-        }
-        .press-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-decoration: none;
+        .kpi-label {
             display: block;
-            transition: all 0.2s;
-            break-inside: avoid;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--mute);
+            margin-top: 0.4rem;
+        }
+
+        .org-section {
+            margin-top: 1.75rem;
+            padding-top: 1rem;
+        }
+        .org-heading {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-align: center;
+            color: var(--accent);
             margin-bottom: 1rem;
         }
-        .press-card:hover {
-            background: var(--surface2);
-            border-color: rgba(167,139,250,0.3);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.35);
-        }
-        .press-outlet {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: var(--accent2);
-            margin-bottom: 0.75rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .press-date { font-weight: 400; color: var(--muted); letter-spacing: 0; text-transform: none; font-size: 0.75rem; }
-        .press-headline { font-size: 0.93rem; font-weight: 600; color: var(--text); line-height: 1.5; margin-bottom: 0.5rem; }
-        .press-excerpt { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
-
-        /* ─── CONTACT ─── */
-        #contact { text-align: center; }
-        .contact-creds {
+        .org-tiles {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.6rem;
-            margin-bottom: 1.75rem;
+            gap: 0.45rem 0.5rem;
+            max-width: 980px;
+            margin: 0 auto;
         }
-        .contact-cred {
+        .org-tile {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            background: rgba(79,142,247,0.07);
-            border: 1px solid rgba(79,142,247,0.2);
-            color: var(--light);
-            font-size: 0.8rem;
-            font-weight: 500;
-            padding: 0.4rem 0.9rem;
-            border-radius: 100px;
-        }
-        .contact-cred strong { color: var(--accent); font-weight: 600; }
-        .contact-avail {
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap;
+            padding: 0.42rem 0.9rem;
+            border-radius: 999px;
+            background: var(--bg-2);
+            border: 1px solid var(--line-2);
             font-size: 0.82rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.09em;
+            font-weight: 500;
+            line-height: 1.25;
+            color: var(--ink-2);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        .org-tile:hover {
+            border-color: var(--accent);
+            color: var(--ink);
+        }
+        [data-theme="light"] .org-tile {
+            background: var(--surface);
+        }
+
+        /* ─── SECTIONS ─── */
+        .section {
+            padding: clamp(2.75rem, 5vw, 4.25rem) 0;
+            scroll-margin-top: 4.5rem;
+        }
+        .section-eyebrow {
+            font-family: var(--mono);
+            font-size: 0.74rem;
             font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.55rem;
+        }
+        .section-title {
+            font-family: var(--display);
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
             margin-bottom: 0.65rem;
         }
-        .contact-avail-list {
-            list-style: none;
-            padding: 0;
-            margin: 0 auto 2.25rem;
+        .section-lead {
+            font-size: 1.04rem;
+            color: var(--ink-2);
+            max-width: 64ch;
+            margin-bottom: 2.1rem;
+        }
+
+        /* ─── IMPACT BENTO ─── */
+        .impact-bento {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.1rem;
+        }
+        .impact-card {
+            padding: 1.45rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .impact-card.featured,
+        .impact-card.wide { grid-column: span 2; }
+        .impact-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .impact-metric {
+            font-family: var(--display);
+            font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--accent);
+            line-height: 1.05;
+        }
+        .impact-tag {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--mute);
+        }
+        .impact-title { font-family: var(--display); font-size: 1.14rem; font-weight: 700; }
+        .impact-desc { font-size: 0.96rem; color: var(--ink-2); line-height: 1.65; }
+        .impact-link {
+            margin-top: auto;
+            padding-top: 0.3rem;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .impact-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+        /* ─── ABOUT & REACH ─── */
+        .profile-card {
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem 2.25rem;
+        }
+        .profile-card p { font-size: 0.99rem; color: var(--ink-2); line-height: 1.7; }
+
+        .reach-card {
+            margin-top: 1.15rem;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            gap: 2rem 2.5rem;
+        }
+        .sub-heading {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.85rem;
+        }
+        .geo-item {
+            display: grid;
+            grid-template-columns: 118px minmax(0, 1fr);
+            gap: 0.5rem 1rem;
+            padding: 0.65rem 0;
+            border-top: 1px solid var(--line);
+            align-items: baseline;
+        }
+        .geo-item:last-child { border-bottom: 1px solid var(--line); }
+        .geo-region { font-family: var(--mono); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; }
+        .geo-places { font-size: 0.95rem; color: var(--ink-2); }
+        .industries-text { font-size: 0.97rem; color: var(--ink-2); line-height: 1.8; }
+
+        /* ─── LEADERSHIP ─── */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.1rem;
+        }
+        .discipline { padding: 1.35rem; }
+        .discipline-num { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; color: var(--accent); margin-bottom: 0.35rem; }
+        .discipline-name { font-family: var(--display); font-size: 1.14rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .discipline-desc { font-size: 0.94rem; color: var(--ink-2); line-height: 1.65; }
+
+        /* ─── EXPERIENCE & EDUCATION ─── */
+        .timeline { display: flex; flex-direction: column; gap: 1rem; }
+        .timeline-item {
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 0.75rem 2rem;
+        }
+        .exp-period { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; color: var(--accent); }
+        .exp-org { font-size: 0.92rem; font-weight: 600; color: var(--mute); margin-top: 0.25rem; line-height: 1.45; }
+        .exp-role { font-family: var(--display); font-size: 1.16rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.55rem; }
+        .exp-summary { font-size: 0.97rem; color: var(--ink-2); line-height: 1.7; max-width: 68ch; }
+        .exp-bullets { list-style: none; margin-top: 0.85rem; display: grid; gap: 0.55rem; max-width: 68ch; }
+        .exp-bullets li { position: relative; padding-left: 1.15rem; font-size: 0.94rem; color: var(--ink-2); line-height: 1.65; }
+        .exp-bullets li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+        .exp-bullets a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+        .edu-bar {
+            margin-top: 1rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .edu-item {
+            padding: 1.15rem 1.35rem;
+            border-right: 1px solid var(--line);
+        }
+        .edu-item:last-child { border-right: none; }
+        .edu-label { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+        .edu-title { font-family: var(--display); font-weight: 700; font-size: 0.98rem; margin-top: 0.25rem; }
+
+        /* ─── INSIGHTS ─── */
+        .insights-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        .filter-tabs {
+            display: inline-flex;
+            gap: 0.3rem;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 0.25rem;
+        }
+        .filter-tab {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--mute);
+            background: transparent;
+            border: none;
+            border-radius: 7px;
+            padding: 0.4rem 0.85rem;
+            cursor: pointer;
+        }
+        .filter-tab:hover { color: var(--ink); }
+        .filter-tab.is-active { background: var(--btn-bg); color: var(--btn-ink); }
+
+        .insights-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+        .insight-item {
+            padding: 1.25rem;
+            text-decoration: none;
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
-            max-width: 360px;
+            transition: border-color 0.15s ease, transform 0.15s ease;
         }
-        .contact-avail-list li {
-            font-size: 0.9rem;
-            color: var(--light);
-            padding-left: 1.1rem;
-            position: relative;
-            text-align: left;
+        .insight-item:hover {
+            border-color: var(--line-2);
+            transform: translateY(-1px);
         }
-        .contact-avail-list li::before { content: '·'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
-        .contact-links {
+        .insight-item[hidden] { display: none; }
+        .insight-meta { display: flex; justify-content: space-between; gap: 0.75rem; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; }
+        .insight-kind { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+        .insight-date { color: var(--mute); }
+        .insight-title { font-family: var(--display); font-size: 1.03rem; font-weight: 700; line-height: 1.35; }
+        .insight-desc { font-size: 0.92rem; color: var(--ink-2); line-height: 1.6; }
+
+        /* ─── CONTACT & FOOTER ─── */
+        .contact-banner {
+            padding: clamp(1.75rem, 4vw, 2.75rem);
             display: flex;
-            justify-content: center;
-            gap: 0.875rem;
             flex-wrap: wrap;
-            margin-top: 2.25rem;
-        }
-        .contact-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.55rem;
-            padding: 0.85rem 1.6rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        .contact-link:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: rgba(79,142,247,0.07);
-            transform: translateY(-2px);
-        }
-        .contact-link svg { width: 17px; height: 17px; flex-shrink: 0; }
-
-        /* ─── FOOTER ─── */
-        footer {
-            text-align: center;
-            padding: 2.25rem;
-            color: var(--muted);
-            font-size: 0.78rem;
-            border-top: 1px solid var(--border);
-        }
-
-        /* ─── EXPERIENCE ─── */
-        .exp-list { display: flex; flex-direction: column; }
-        .exp-item {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .exp-item:first-child { border-top: 1px solid var(--border); }
-        .exp-logo {
-            width: 46px; height: 46px;
-            border-radius: 10px;
-            background: #fff;
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .exp-logo img { width: 30px; height: 30px; object-fit: contain; }
-        .exp-body { flex: 1; }
-        .exp-title { font-weight: 600; font-size: 0.95rem; color: var(--text); }
-        .exp-org { font-size: 0.83rem; color: var(--muted); margin-top: 0.15rem; }
-        .exp-type {
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.2rem 0.6rem;
-            border-radius: 100px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .exp-type-work { background: rgba(79,142,247,0.1); color: var(--accent); border: 1px solid rgba(79,142,247,0.2); }
-        .exp-type-edu  { background: rgba(167,139,250,0.1); color: var(--accent2); border: 1px solid rgba(167,139,250,0.2); }
-
-        /* ─── OSS ─── */
-        .oss-total-bar {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(167,139,250,0.08));
-            border: 1px solid rgba(79,142,247,0.18);
-            border-radius: 14px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 2.5rem;
-            flex-wrap: wrap;
-        }
-        .oss-total-num {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--text);
-            letter-spacing: -0.04em;
-            line-height: 1;
-        }
-        .oss-total-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.07em; text-transform: uppercase; margin-top: 0.3rem; }
-        .oss-total-bar .divider-v { width: 1px; height: 40px; background: var(--border); }
-        .oss-total-desc { color: var(--light); font-size: 0.9rem; line-height: 1.6; max-width: 480px; }
-
-        .oss-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 0.75rem;
-            margin-bottom: 2.5rem;
-        }
-        .oss-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.1rem 1.25rem;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            transition: all 0.2s;
-        }
-        .oss-card:hover {
-            background: var(--surface2);
-            border-color: rgba(79,142,247,0.3);
-            transform: translateY(-2px);
-        }
-        .oss-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
-        .oss-name { font-size: 0.82rem; font-weight: 600; color: var(--text); line-height: 1.35; word-break: break-word; }
-        .oss-params { font-size: 0.72rem; font-weight: 600; color: var(--accent2); white-space: nowrap; padding: 0.15rem 0.5rem; background: rgba(167,139,250,0.1); border-radius: 4px; border: 1px solid rgba(167,139,250,0.2); flex-shrink: 0; }
-        .oss-meta { display: flex; align-items: center; justify-content: space-between; }
-        .oss-task { font-size: 0.72rem; color: var(--muted); }
-        .oss-dl { font-size: 0.78rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 0.3rem; }
-        .oss-dl-loading { color: var(--muted); font-weight: 400; }
-
-        .oss-subsection-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--light); margin-bottom: 0.75rem; margin-top: 0.5rem; }
-        .oss-dataset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.75rem; }
-        .oss-dataset-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.1rem 1.25rem;
-            text-decoration: none;
-            display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 1rem;
-            transition: all 0.2s;
+            gap: 1.5rem 2rem;
         }
-        .oss-dataset-card:hover { background: var(--surface2); border-color: rgba(167,139,250,0.3); transform: translateY(-2px); }
-        .oss-dataset-name { font-size: 0.85rem; font-weight: 600; color: var(--text); }
-        .oss-dataset-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+        .contact-banner h2 { font-family: var(--display); font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 700; margin-bottom: 0.45rem; }
+        .contact-banner p { font-size: 1.02rem; color: var(--ink-2); max-width: 56ch; }
 
-        /* ─── PUB ABSTRACT ─── */
-        .pub-abstract {
-            font-size: 0.82rem;
-            color: var(--muted);
-            line-height: 1.7;
-            margin-top: 0.65rem;
-        }
-
-        /* ─── WRITING CARDS ─── */
-        .writing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 0.75rem;
-        }
-        .writing-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem 1.25rem;
-            text-decoration: none;
+        .site-footer {
+            padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem;
             display: flex;
-            flex-direction: column;
-            gap: 0.35rem;
-            transition: all 0.2s;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--mute);
         }
-        .writing-card:hover {
-            background: var(--surface2);
-            border-color: rgba(79,142,247,0.3);
-            transform: translateY(-2px);
-        }
-        .writing-pub {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent2);
-        }
-        .writing-title {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--text);
-            line-height: 1.4;
-        }
-        .writing-date { font-size: 0.75rem; color: var(--muted); }
+        .site-footer a { color: var(--ink-2); text-decoration: none; font-weight: 500; }
+        .site-footer a:hover { color: var(--accent); text-decoration: underline; }
 
-        /* ─── CONTRIBUTIONS ─── */
-        .contrib-unified-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 2rem;
-        }
-        .contrib-header {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.13em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 1.4rem;
-        }
-        .contrib-role { font-size: 0.875rem; font-weight: 700; color: var(--text); margin-bottom: 0.75rem; }
-        .contrib-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.55rem; }
-        .contrib-bullets li { font-size: 0.875rem; color: var(--light); padding-left: 1.1rem; position: relative; line-height: 1.55; }
-        .contrib-bullets li::before { content: '·'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
-        .contrib-bullets a { color: var(--accent); text-decoration: none; font-weight: 600; }
-        .contrib-bullets a:hover { text-decoration: underline; }
-        .contrib-inner-divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
-        .contrib-desc { font-size: 0.875rem; color: var(--light); line-height: 1.75; margin-top: 0.65rem; }
-
-        /* ─── FADE IN ─── */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.65s ease, transform 0.65s ease;
-        }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-        /* ─── STAT LINKS ─── */
-        a.stat { text-decoration: none; cursor: pointer; transition: all 0.2s; border-radius: 8px; padding: 0.25rem 0.5rem; }
-        a.stat:hover { background: rgba(79,142,247,0.07); }
-        a.stat:hover .stat-num { color: var(--accent); }
-        a.stat:hover .stat-label { color: var(--light); }
-
-        /* ─── HAMBURGER ─── */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            justify-content: center;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 6px;
-            z-index: 101;
-        }
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--text);
-            border-radius: 2px;
-            transition: transform 0.3s, opacity 0.3s;
-        }
-        .hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-        .hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-        /* ─── MOBILE NAV ─── */
-        .mobile-nav {
+        /* ─── MOBILE DRAWER ─── */
+        .mobile-drawer {
             position: fixed;
             inset: 0;
-            background: var(--bg);
-            z-index: 100;
+            z-index: 200;
+            background: var(--drawer-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 1.75rem;
             display: flex;
             flex-direction: column;
-            align-items: center;
             justify-content: center;
-            gap: 2rem;
+            gap: 1rem;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s;
+            transition: opacity 0.2s ease;
         }
-        .mobile-nav.is-open { opacity: 1; pointer-events: all; }
-        .mobile-nav-close {
+        .mobile-drawer.is-open { opacity: 1; pointer-events: auto; }
+        .mobile-drawer-close {
             position: absolute;
-            top: 1.25rem; right: 1.5rem;
-            background: none;
-            border: none;
-            color: var(--light);
-            font-size: 1.75rem;
-            line-height: 1;
-            cursor: pointer;
-            padding: 0.25rem;
-            transition: color 0.2s;
+            top: 0.9rem;
+            right: 1.25rem;
+            border-color: var(--line-2);
         }
-        .mobile-nav-close:hover { color: var(--text); }
-        .mobile-nav a {
-            color: var(--text);
-            text-decoration: none;
-            font-size: 1.75rem;
+        .mobile-drawer a {
+            font-family: var(--display);
+            font-size: 1.65rem;
             font-weight: 700;
-            letter-spacing: -0.02em;
-            transition: color 0.2s;
+            text-decoration: none;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 0.55rem;
         }
-        .mobile-nav a:hover { color: var(--accent); }
 
         /* ─── RESPONSIVE ─── */
-        @media (max-width: 768px) {
-            .about-grid { grid-template-columns: 1fr; }
-            .about-card { position: static; max-width: 280px; margin: 0 auto; }
-            .stat-divider { display: none; }
-            nav { padding: 1rem 1.25rem; }
-            .nav-links { gap: 1.25rem; }
+        @media (max-width: 980px) {
+            .kpi-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .kpi-item:nth-child(3) { border-right: none; }
+            .kpi-item:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+            .impact-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .impact-card.featured, .impact-card.wide { grid-column: span 2; }
+            .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        @media (max-width: 768px) {
+
+        @media (max-width: 820px) {
             .nav-links { display: none; }
-            .nav-logo { display: none; }
-            .hamburger { display: flex; }
-            .hero-ctas { flex-direction: column; align-items: center; }
+            .mobile-menu-btn { display: inline-flex; }
+            .hero-grid { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+            .hero-grid > div { display: contents; }
+            .hero-grid h1 { order: 1; margin-bottom: 0.25rem; }
+            .hero-positioning { order: 2; max-width: 34ch; margin: 0 auto; }
+            .hero-bio { order: 3; margin: 0 auto; }
+            .portrait-card {
+                order: 4;
+                justify-self: center;
+                max-width: 245px;
+                width: 100%;
+                margin: 0.45rem auto 0.5rem;
+                text-align: center;
+                border-radius: 16px;
+                box-shadow: var(--shadow);
+            }
+            .portrait-caption { padding: 0.85rem 1rem; }
+            .portrait-name { font-size: 0.94rem; }
+            .portrait-role { font-size: 0.8rem; }
+            .hero-credentials {
+                order: 5;
+                border-left: none;
+                border-top: 1px solid var(--line);
+                border-bottom: 1px solid var(--line);
+                padding: 0.75rem 0.5rem;
+                margin: 0.1rem auto 0.45rem;
+                max-width: 44ch;
+            }
+            .hero-ctas { order: 6; justify-content: center; }
+            .kpi-item { text-align: center; }
+            .org-heading { text-align: center; }
+            .story-aside .filter-tabs { margin-bottom: 1.35rem; }
+            .profile-card, .reach-card, .timeline-item, .insights-list { grid-template-columns: 1fr; }
+            .timeline-item { gap: 0.55rem; }
+            .insight-meta { flex-wrap: wrap; gap: 0.35rem 0.75rem; }
+            .edu-bar { grid-template-columns: 1fr; }
+            .edu-item { border-right: none; border-bottom: 1px solid var(--line); }
+            .edu-item:last-child { border-bottom: none; }
         }
 
-        /* ─── SCROLL PROGRESS ─── */
-        #scroll-progress {
-            position: fixed;
-            top: 0; left: 0;
-            height: 2px;
-            background: var(--accent);
-            z-index: 200;
-            width: 0%;
-            transition: width 0.08s linear;
-            pointer-events: none;
+        @media (max-width: 580px) {
+            .hero { padding: 1.5rem 0 2rem; }
+            h1 { font-size: 2rem; margin-bottom: 0.2rem; }
+            .portrait-card { max-width: 225px; }
+            .portrait-card img { aspect-ratio: 1 / 1.04; }
+            .hero-positioning { font-size: 0.98rem; line-height: 1.45; }
+            .hero-bio { font-size: 0.95rem; line-height: 1.62; }
+            .hero-credentials { font-size: 0.73rem; }
+            .hero-ctas { flex-direction: column; align-items: center; gap: 0.65rem; }
+            .btn { justify-content: center; width: 100%; max-width: 320px; padding: 0.78rem 1.25rem; font-size: 0.92rem; }
+
+            .kpi-bar { margin-top: 1.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .kpi-item { padding: 0.85rem 0.9rem; border-right: none; border-bottom: 1px solid var(--line); }
+            .kpi-item:nth-child(odd):not(:last-child) { border-right: 1px solid var(--line); }
+            .kpi-item:last-child { grid-column: 1 / -1; border-bottom: none; }
+            .kpi-num { font-size: 1.32rem; }
+
+            .org-section { margin-top: 1.25rem; padding-top: 1rem; }
+            .org-tiles { gap: 0.45rem 0.5rem; }
+            .org-tile { padding: 0.42rem 0.88rem; font-size: 0.8rem; }
+
+            .section { padding: 2.15rem 0; }
+            .section-title { font-size: 1.55rem; }
+            .section-lead { font-size: 0.95rem; margin-bottom: 1.35rem; }
+
+            .impact-bento, .leadership-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+            .impact-card.featured, .impact-card.wide { grid-column: span 1; }
+            .impact-card, .profile-card, .reach-card, .discipline, .timeline-item, .insight-item, .contact-banner {
+                padding: 1.1rem 1.15rem;
+            }
+            .impact-metric { font-size: 1.45rem; }
+            .impact-desc, .profile-card p, .exp-summary, .exp-bullets li, .discipline-desc, .insight-desc {
+                font-size: 0.91rem;
+                line-height: 1.58;
+            }
+            .geo-item { grid-template-columns: 1fr; gap: 0.2rem; padding: 0.5rem 0; }
+            .edu-item { padding: 0.9rem 1.15rem; }
+            .filter-tabs { width: 100%; }
+            .filter-tab { flex: 1; text-align: center; padding: 0.42rem 0.5rem; }
+            .site-footer { padding: 1.25rem 1.25rem 2rem; font-size: 0.82rem; }
         }
 
-        /* ─── ACTIVE NAV ─── */
-        .nav-links a.active { color: var(--accent); }
-
-        /* ─── THEME TOGGLE ─── */
-        .theme-toggle {
-            background: none;
-            border: 1px solid var(--border);
-            color: var(--light);
-            border-radius: 8px;
-            width: 34px; height: 34px;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.2s;
-            flex-shrink: 0;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+            html.has-reveal [data-reveal] {
+                opacity: 1 !important;
+                transform: none !important;
+                clip-path: none !important;
+            }
         }
-        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-
-        /* ─── VENUE BADGES ─── */
-        .venue-badge {
-            display: inline-flex;
-            align-items: center;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 0.22rem 0.65rem;
-            border-radius: 100px;
-            letter-spacing: 0.04em;
-        }
-        .venue-icml  { background: rgba(52,211,153,0.12); color: #34d399; border: 1px solid rgba(52,211,153,0.25); }
-        .venue-emnlp { background: rgba(79,142,247,0.12); color: #4f8ef7; border: 1px solid rgba(79,142,247,0.25); }
-        .venue-arxiv { background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.25); }
-        .venue-ieee  { background: rgba(167,139,250,0.12); color: #a78bfa; border: 1px solid rgba(167,139,250,0.25); }
-
-        /* ─── MASONRY RESPONSIVE ─── */
-        @media (max-width: 900px) { .press-grid { columns: 2; } }
-        @media (max-width: 600px) { .press-grid { columns: 1; } }
     </style>
 </head>
 <body>
 
-<div id="scroll-progress"></div>
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="#top" class="brand-mark">Madhu Gollapudi</a>
 
-<nav id="navbar">
-    <a href="#" class="nav-logo"><span>&lt;</span>mg<span> /&gt;</span></a>
-    <button class="hamburger" id="hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
+        <div class="nav-right">
+            <ul class="nav-links" aria-label="Primary navigation">
+                <li><a href="#about">About</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#insights">Insights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button
+                type="button"
+                id="theme-toggle"
+                class="icon-btn"
+                aria-label="Switch to light mode"
+                title="Switch to light mode"
+                aria-pressed="false"
+            >
+                <svg class="theme-icon-sun" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                </svg>
+                <svg class="theme-icon-moon hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+                </svg>
+            </button>
+
+            <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button type="button" class="icon-btn mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu" title="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
     </button>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
-    <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#expertise">Expertise</a></li>
-        <li><a href="#achievements">Achievements</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#technology">Technology</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
-
-<div class="mobile-nav" id="mobile-nav">
-    <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">&times;</button>
     <a href="#about">About</a>
-    <a href="#expertise">Expertise</a>
-    <a href="#achievements">Achievements</a>
+    <a href="#impact">Impact</a>
+    <a href="#leadership">Leadership</a>
     <a href="#experience">Experience</a>
-    <a href="#technology">Technology</a>
+    <a href="#insights">Insights</a>
     <a href="#contact">Contact</a>
 </div>
 
-<section id="hero">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+<main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero" aria-label="Executive introduction">
+        <div class="hero-grid">
+            <div>
+                <h1>Madhusudhana Rao Gollapudi</h1>
+                <p class="hero-positioning">
+                    Product Innovation &amp; Architectural Transformation · AI Platforms · GCC Leadership
+                </p>
+                <p class="hero-bio">
+                    Global technology executive with 30+ years defining product strategy, leading enterprise
+                    technology organisations and building digital platforms across Financial Services, Insurance,
+                    Healthcare, Public Sector, Retail and Enterprise SaaS. Now advising enterprises, private equity
+                    firms and startups on AI platforms, Agentic AI and enterprise transformation.
+                </p>
+                <p class="hero-credentials">
+                    Board &amp; Advisory Roles · AI / Agentic AI Strategy · GCC Setup &amp; Transformation · M&amp;A Technology Due Diligence · Europe, APAC, Middle East &amp; USA
+                </p>
+                <div class="hero-ctas">
+                    <a href="#impact" class="btn btn-primary">Explore Impact &amp; Outcomes ↓</a>
+                    <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener" class="btn btn-secondary">Get in Touch on LinkedIn ↗</a>
+                </div>
+            </div>
 
-    <div class="hero-content">
-        <div class="hero-badge">Technology &amp; Engineering Executive</div>
+            <aside class="card portrait-card" aria-label="Portrait of Madhusudhana Rao Gollapudi">
+                <div class="portrait-frame">
+                    <img src="unnamed.jpg" alt="Madhusudhana Rao Gollapudi">
+                </div>
+                <div class="portrait-caption">
+                    <div class="portrait-name">Madhusudhana Rao Gollapudi</div>
+                    <div class="portrait-role">Technology &amp; Engineering Executive</div>
+                </div>
+            </aside>
+        </div>
 
-        <h1>Madhusudhana Rao Gollapudi</h1>
+        <div class="card kpi-bar" aria-label="Headline career metrics">
+            <div class="kpi-item">
+                <span class="kpi-num">30+</span>
+                <span class="kpi-label">Years Leadership</span>
+            </div>
+            <div class="kpi-item">
+                <span class="kpi-num">US$500M+</span>
+                <span class="kpi-label">Portfolio Revenue</span>
+            </div>
+            <div class="kpi-item">
+                <span class="kpi-num">25 → 1,800+</span>
+                <span class="kpi-label">Team Scaled</span>
+            </div>
+            <div class="kpi-item">
+                <span class="kpi-num">2,000+</span>
+                <span class="kpi-label">Professionals Led</span>
+            </div>
+            <div class="kpi-item">
+                <span class="kpi-num">£750M+</span>
+                <span class="kpi-label">Products &amp; Platforms</span>
+            </div>
+        </div>
 
-        <p class="hero-title">
-            Product Innovation &amp; Architectural Transformation · <strong>AI Platforms</strong> · GCC Leadership
+        <div class="org-section" aria-label="Organization And Clients">
+            <h2 class="org-heading">Organization And Clients</h2>
+            <div class="org-tiles">
+                <div class="org-tile">Capita plc</div>
+                <div class="org-tile">Mphasis (HP)</div>
+                <div class="org-tile">AIG Europe</div>
+                <div class="org-tile">HPS</div>
+                <div class="org-tile">LUMLEY Insurance Group</div>
+                <div class="org-tile">LIC India</div>
+                <div class="org-tile">Prudential</div>
+                <div class="org-tile">Zurich</div>
+                <div class="org-tile">Aviva</div>
+                <div class="org-tile">Phoenix Life</div>
+                <div class="org-tile">Royal London</div>
+                <div class="org-tile">Friends Life</div>
+                <div class="org-tile">Lloyds</div>
+                <div class="org-tile">Amgen</div>
+                <div class="org-tile">Ministry of Justice</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT & OUTCOMES -->
+    <section id="impact" class="section">
+        <div class="section-eyebrow">Transformative Outcomes</div>
+        <h2 class="section-title">Proven Scale, Efficiency &amp; Platform Impact</h2>
+        <p class="section-lead">
+            Measurable business and engineering outcomes across digital development centres, automation, AI adoption and core platform modernisation.
         </p>
 
-        <p class="hero-desc">
-            Global technology executive with 30+ years defining product strategy, leading enterprise
-            technology organisations and building digital platforms across Financial Services, Insurance,
-            Healthcare, Public Sector, Retail and Enterprise SaaS. Now advising enterprises, private equity firms and startups on AI platforms, Agentic AI and enterprise transformation.
+        <div class="impact-bento">
+            <article class="card card-highlight impact-card featured">
+                <div class="impact-top">
+                    <span class="impact-metric">25 → 1,800+</span>
+                    <span class="impact-tag">Capita · CMMI Level 5 · VirtualFirst</span>
+                </div>
+                <h3 class="impact-title">Built a World-Class Digital Development Centre from Scratch</h3>
+                <p class="impact-desc">
+                    Scaled global product and engineering teams from 25 to 1,800+ professionals with full P&amp;L,
+                    architecture, security, data and operations ownership. Cited in industry case studies as one of
+                    the first globally at CMMI Maturity Level 5 — and the only one appraised fully virtually during COVID-19.
+                </p>
+                <a href="https://www.isaca.org/resources/case-studies/capita" target="_blank" rel="noopener" class="impact-link">
+                    Read ISACA's CMMI case study on Capita ↗
+                </a>
+            </article>
+
+            <article class="card impact-card">
+                <div class="impact-top">
+                    <span class="impact-metric">30–40%</span>
+                    <span class="impact-tag">Operational Cost Cut</span>
+                </div>
+                <h3 class="impact-title">Automation &amp; CoE Efficiency</h3>
+                <p class="impact-desc">
+                    The Automation CoE reduced operational costs by 30–40%, while a wider CoE network delivered
+                    20–40% efficiency gains across global delivery.
+                </p>
+            </article>
+
+            <article class="card impact-card">
+                <div class="impact-top">
+                    <span class="impact-metric">25–40%</span>
+                    <span class="impact-tag">AI &amp; GitHub Copilot</span>
+                </div>
+                <h3 class="impact-title">AI-Assisted Engineering Velocity</h3>
+                <p class="impact-desc">
+                    Built an AI team in partnership with Microsoft and pioneered GitHub Copilot adoption across the SDLC,
+                    delivering an additional 25–40% gain in engineering efficiency.
+                </p>
+            </article>
+
+            <article class="card impact-card">
+                <div class="impact-top">
+                    <span class="impact-metric">+75 / +95</span>
+                    <span class="impact-tag">Customer NPS &amp; eNPS 17 → +28</span>
+                </div>
+                <h3 class="impact-title">Organisation Building &amp; Culture</h3>
+                <p class="impact-desc">
+                    Placed innovation at the core of strategy to achieve +75/+95 customer NPS and lift employee eNPS
+                    from 17 to +28 across multi-domain engineering centres.
+                </p>
+            </article>
+
+            <article class="card impact-card">
+                <div class="impact-top">
+                    <span class="impact-metric">US$170M+</span>
+                    <span class="impact-tag">Mphasis · AIG &amp; Amgen</span>
+                </div>
+                <h3 class="impact-title">Global Delivery &amp; Platform Ventures</h3>
+                <p class="impact-desc">
+                    Managed US$170M+ programmes across Europe and India; co-developed the UK Insurance ERP that became
+                    the Top 10 Majesco Insurance Platform.
+                </p>
+            </article>
+
+            <article class="card impact-card wide">
+                <div class="impact-top">
+                    <span class="impact-metric">Cloud-Native &amp; POC-A-THON</span>
+                    <span class="impact-tag">Modernisation &amp; Innovation</span>
+                </div>
+                <h3 class="impact-title">Mainframe-to-Cloud Transformation &amp; Co-Creation Engine</h3>
+                <p class="impact-desc">
+                    Transitioned mission-critical mainframe and monolithic systems to cloud-native, SaaS and AI-enabled
+                    platforms across BFSI and regulatory domains, and launched “POC-A-THON” uniting Business, Product,
+                    Technology and customers to open new revenue streams faster.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ABOUT & GLOBAL REACH -->
+    <section id="about" class="section">
+        <div class="section-eyebrow">Executive Profile</div>
+        <h2 class="section-title">Board-Level Strategy &amp; Global Reach</h2>
+        <p class="section-lead">
+            End-to-end GCC lifecycle leadership, regulatory governance and commercial technology alignment across four continents.
         </p>
 
-        <div class="contact-creds" style="margin-bottom:2.5rem">
-            <span class="contact-cred">Board &amp; Advisory Roles</span>
-            <span class="contact-cred">AI / Agentic AI Strategy</span>
-            <span class="contact-cred">GCC Setup &amp; Transformation</span>
-            <span class="contact-cred">M&amp;A Technology Due Diligence</span>
+        <div class="card profile-card">
+            <p>
+                He has led product engineering organisations of 2,000+ professionals across India, UK, Europe, Ireland,
+                South Africa, Australia and North America, with portfolios exceeding US$500M in revenue. His experience
+                spans the complete GCC lifecycle — strategy, setup, scale, transformation and sustained operations —
+                including organisation design, site expansion, ISO 27K-aligned Information Security, talent, HR, legal,
+                compliance, facilities and finance, with governance and engagement with government authorities and
+                regulatory bodies.
+            </p>
+            <p>
+                At board level, he aligns technology investment with business strategy, accelerates product innovation,
+                develops executive leadership teams and delivers measurable commercial outcomes — and advises executives
+                and boards on digital transformation, AI strategy, M&amp;A technology integration and enterprise architecture.
+            </p>
         </div>
 
-        <div class="hero-stats">
-            <div class="stat">
-                <span class="stat-num">30+</span>
-                <span class="stat-label">Years of Leadership</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-                <span class="stat-num">US$500M+</span>
-                <span class="stat-label">Portfolio Revenue</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-                <span class="stat-num">25 → 1,800+</span>
-                <span class="stat-label">Team Built and Scaled</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-                <span class="stat-num">2,000+</span>
-                <span class="stat-label">Professionals Led</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-                <span class="stat-num">£750M+</span>
-                <span class="stat-label">Products &amp; Platforms</span>
-            </div>
-        </div>
-
-        <div class="hero-ctas">
-            <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener" class="btn btn-primary">Connect on LinkedIn</a>
-            <a href="#experience" class="btn btn-secondary">View Experience</a>
-        </div>
-    </div>
-</section>
-
-<section id="organisations">
-    <div class="section-wrap" style="padding-top:3rem;padding-bottom:3rem">
-        <div class="section-label" style="text-align:center">Organisations &amp; Clients</div>
-        <div class="tag-list" style="justify-content:center;margin-top:1rem">
-            <span class="tag">Capita plc</span>
-            <span class="tag">Mphasis (HP)</span>
-            <span class="tag">AIG Europe</span>
-            <span class="tag">Prudential</span>
-            <span class="tag">Zurich</span>
-            <span class="tag">Aviva</span>
-            <span class="tag">Phoenix</span>
-            <span class="tag">Royal London</span>
-            <span class="tag">Friends Life</span>
-            <span class="tag">Amgen</span>
-            <span class="tag">Ministry of Justice</span>
-            <span class="tag">LIC India</span>
-        </div>
-    </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="technology">
-    <div class="section-wrap">
-        <div class="section-label">Global Experience</div>
-        <h2 class="section-title">Geographies &amp; Industries</h2>
-        <div class="about-text fade-in">
-            <p><strong style="color:var(--text)">Geographies</strong> <span style="color:var(--muted);font-size:0.85rem">— has worked in, and led teams across:</span></p>
-            <div style="margin-top:0.75rem;margin-bottom:2rem;display:flex;flex-direction:column;gap:0.6rem">
-                <div><span style="display:inline-block;min-width:7.5rem;font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em">Europe</span> <span style="color:var(--light)">UK · Ireland · Germany · Austria · Switzerland · France · Italy · Netherlands · Belgium · Portugal · Scandinavia</span></div>
-                <div><span style="display:inline-block;min-width:7.5rem;font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em">Asia-Pacific</span> <span style="color:var(--light)">India · Malaysia · Australia · New Zealand</span></div>
-                <div><span style="display:inline-block;min-width:7.5rem;font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em">Middle East</span> <span style="color:var(--light)">UAE (Dubai)</span></div>
-                <div><span style="display:inline-block;min-width:7.5rem;font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em">North America</span> <span style="color:var(--light)">USA</span></div>
-            </div>
-
-            <p><strong style="color:var(--text)">Industries &amp; Products Built</strong></p>
-            <div class="tag-list" style="margin-top:0.75rem;margin-bottom:2rem">
-                <span class="tag">Banking &amp; Capital Markets</span>
-                <span class="tag">Digital Financial Services</span>
-                <span class="tag">Insurance — Life, P&amp;C, Health, Group, Reinsurance</span>
-                <span class="tag">Healthcare, Pharma &amp; Hospital Management</span>
-                <span class="tag">Public Sector</span>
-                <span class="tag">EdTech</span>
-                <span class="tag">Enterprise SaaS &amp; ERP</span>
-                <span class="tag">Retail</span>
-                <span class="tag">Manufacturing &amp; Supply Chain</span>
-                <span class="tag">Hospitality</span>
-                <span class="tag">Poultry Tracking</span>
-                <span class="tag">Critical Communication — Mines, Police &amp; Ambulance</span>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="about">
-    <div class="section-wrap">
-        <div class="section-label">About</div>
-        <h2 class="section-title">Executive Profile</h2>
-
-        <div class="about-grid fade-in">
-            <div class="about-text">
-                <p>
-                    He has led product engineering organisations of 2,000+ professionals across India, UK,
-                    Europe, Ireland, South Africa, Australia and North America, with portfolios exceeding
-                    US$500M in revenue. His experience spans the complete GCC lifecycle — strategy, setup,
-                    scale, transformation and sustained operations — including organisation design, site
-                    expansion, ISO 27K-aligned Information Security, talent, HR, legal, compliance, facilities and finance, with governance and engagement with government authorities and regulatory bodies.
-                </p>
-                <p>
-                    At board level, he aligns technology investment with business strategy, accelerates product innovation, develops executive leadership teams and delivers measurable commercial outcomes — and advises executives and boards on digital transformation, AI strategy, M&amp;A technology integration and enterprise architecture.
-                </p>
-
-                <div class="tag-list">
-                    <span class="tag">Product Strategy</span>
-                    <span class="tag">Enterprise Architecture</span>
-                    <span class="tag">AI Platforms</span>
-                    <span class="tag">GCC Leadership</span>
-                    <span class="tag">Digital Transformation</span>
-                    <span class="tag">P&amp;L Ownership</span>
+        <div class="card reach-card">
+            <div>
+                <h3 class="sub-heading">Geographies Worked in and Led Across</h3>
+                <div>
+                    <div class="geo-item">
+                        <span class="geo-region">Europe</span>
+                        <span class="geo-places">UK · Ireland · Germany · Austria · Switzerland · France · Italy · Netherlands · Belgium · Portugal · Scandinavia</span>
+                    </div>
+                    <div class="geo-item">
+                        <span class="geo-region">Asia-Pacific</span>
+                        <span class="geo-places">India · Malaysia · Australia · New Zealand</span>
+                    </div>
+                    <div class="geo-item">
+                        <span class="geo-region">Middle East</span>
+                        <span class="geo-places">UAE (Dubai)</span>
+                    </div>
+                    <div class="geo-item">
+                        <span class="geo-region">North America</span>
+                        <span class="geo-places">USA</span>
+                    </div>
                 </div>
             </div>
 
             <div>
-                <div class="about-card">
-                    <img src="unnamed.jpg" alt="Madhu Gollapudi" style="width:100%;display:block;aspect-ratio:1;object-fit:cover;object-position:top center;">
-                    <div class="about-card-body">
-                        <div class="name">Madhusudhana Rao Gollapudi</div>
-                        <div class="role">Technology &amp; Engineering Executive</div>
-                        <div class="social-links">
-                            <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                <h3 class="sub-heading">Industries &amp; Products Built</h3>
+                <p class="industries-text">
+                    Banking &amp; Capital Markets · Digital Financial Services · Insurance (Life, P&amp;C, Health, Group, Reinsurance) ·
+                    Healthcare, Pharma &amp; Hospital Management · Public Sector · EdTech · Enterprise SaaS &amp; ERP · Retail ·
+                    Manufacturing &amp; Supply Chain · Hospitality · Poultry Tracking · Critical Communication (Mines, Police &amp; Ambulance)
+                </p>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<div class="divider"></div>
-
-<section id="expertise">
-    <div class="section-wrap">
-        <div class="section-label">Core Leadership</div>
+    <!-- LEADERSHIP & EXPERTISE -->
+    <section id="leadership" class="section">
+        <div class="section-eyebrow">Core Capabilities</div>
         <h2 class="section-title">Leadership &amp; Expertise</h2>
-        <p class="section-desc">Six leadership disciplines, from product vision to operational excellence.</p>
+        <p class="section-lead">Six leadership disciplines, from product vision to operational excellence.</p>
 
-        <div class="writing-grid fade-in">
-            <div class="writing-card">
-                <span class="writing-pub">Product</span>
-                <span class="writing-title">Vision, strategy &amp; portfolio; platform strategy; innovation; customer experience</span>
+        <div class="leadership-grid">
+            <div class="card discipline">
+                <div class="discipline-num">01 / PRODUCT</div>
+                <h3 class="discipline-name">Product &amp; Portfolio</h3>
+                <p class="discipline-desc">Vision, strategy &amp; portfolio; platform strategy; innovation; customer experience.</p>
             </div>
-            <div class="writing-card">
-                <span class="writing-pub">Technology</span>
-                <span class="writing-title">Enterprise architecture; cloud &amp; architectural transformation; AI &amp; data platforms; platform engineering; cyber security</span>
+            <div class="card discipline">
+                <div class="discipline-num">02 / TECHNOLOGY</div>
+                <h3 class="discipline-name">Architecture &amp; AI</h3>
+                <p class="discipline-desc">Enterprise architecture; cloud &amp; architectural transformation; AI &amp; data platforms; platform engineering; cyber security.</p>
             </div>
-            <div class="writing-card">
-                <span class="writing-pub">Business</span>
-                <span class="writing-title">P&amp;L ownership; investment strategy &amp; business transformation; M&amp;A technology due diligence; global delivery</span>
+            <div class="card discipline">
+                <div class="discipline-num">03 / BUSINESS</div>
+                <h3 class="discipline-name">P&amp;L &amp; M&amp;A</h3>
+                <p class="discipline-desc">P&amp;L ownership; investment strategy &amp; business transformation; M&amp;A technology due diligence; global delivery.</p>
             </div>
-            <div class="writing-card">
-                <span class="writing-pub">Operational Excellence</span>
-                <span class="writing-title">Engineering transformation; DevSecOps &amp; Tech CoEs; AI-assisted engineering; quality; technology governance; GCCs</span>
+            <div class="card discipline">
+                <div class="discipline-num">04 / OPERATIONS</div>
+                <h3 class="discipline-name">Operational Excellence</h3>
+                <p class="discipline-desc">Engineering transformation; DevSecOps &amp; Tech CoEs; AI-assisted engineering; quality; technology governance; GCCs.</p>
             </div>
-            <div class="writing-card">
-                <span class="writing-pub">Advisory Network</span>
-                <span class="writing-title">Collaboration with BCG, EY, McKinsey, PwC, Bain, Deloitte and KPMG; hyperscaler alliances</span>
+            <div class="card discipline">
+                <div class="discipline-num">05 / NETWORK</div>
+                <h3 class="discipline-name">Advisory Ecosystem</h3>
+                <p class="discipline-desc">Collaboration with BCG, EY, McKinsey, PwC, Bain, Deloitte and KPMG; hyperscaler alliances.</p>
             </div>
-            <div class="writing-card">
-                <span class="writing-pub">Enterprise Functions</span>
-                <span class="writing-title">HR; InfoSec; Finance; Compliance; IT Ops; Facilities and Logistics</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="achievements">
-    <div class="section-wrap">
-        <div class="section-label">Transformative Outcomes</div>
-        <h2 class="section-title">Transformative Outcomes</h2>
-
-        <div class="pub-list fade-in">
-            <div class="pub-card">
-                <div class="pub-header"><span class="pub-title">Capita · 25 → 1,800+</span></div>
-                <p class="pub-abstract" style="color:var(--text);font-weight:600">Built a world-class Digital Development Centre from 25 to 1,800+ professionals.</p>
-                <p class="pub-abstract">Engineering transformation cited in industry case studies as one of the first globally at its maturity level — and the only one achieved fully virtual during COVID-19.</p>
-                <a href="https://www.isaca.org/resources/case-studies/capita" target="_blank" rel="noopener" class="pub-link" style="align-self:flex-start">Documented in ISACA's CMMI case study on Capita →</a>
-            </div>
-            <div class="pub-card">
-                <div class="pub-header"><span class="pub-title">Scale</span></div>
-                <p class="pub-abstract">Grew global engineering and product organisations from 25 to 1,800+ professionals, owning product engineering, architecture, security, data, infrastructure, quality, operations and P&amp;L.</p>
-            </div>
-            <div class="pub-card">
-                <div class="pub-header"><span class="pub-title">Efficiency</span></div>
-                <p class="pub-abstract">The Automation CoE cut operational costs by 30–40%; a wider CoE network delivered 20–40% efficiency gains, and AI and GitHub Copilot delivered a further 25–40% gain in engineering efficiency.</p>
-            </div>
-            <div class="pub-card">
-                <div class="pub-header"><span class="pub-title">Modernisation</span></div>
-                <p class="pub-abstract">Moved mission-critical platforms from mainframe and monolithic architectures to cloud-native, SaaS and AI-enabled platforms across SaaS, ERP and legacy portfolios, with a strong BFSI and regulatory focus.</p>
-            </div>
-            <div class="pub-card">
-                <div class="pub-header"><span class="pub-title">Innovation</span></div>
-                <p class="pub-abstract">Created “POC-A-THON”, bringing together Business, Product, Technology and customers to launch products faster and open new revenue streams and markets.</p>
-            </div>
-            <div class="pub-card">
-                <div class="pub-header"><span class="pub-title">Organisation Building &amp; Transformative Leadership</span></div>
-                <p class="pub-abstract">Transformed a multi-domain, multi-product engineering organisation into a world-class Digital Development Centre across diverse technologies and domains, placing innovation at the core of strategy to drive continuous, measurable business and operational outcomes, with high employee eNPS and consistently improving customer NPS.</p>
-            </div>
-            <div class="pub-card">
-                <div class="pub-header"><span class="pub-title">Recognition</span></div>
-                <p class="pub-abstract">The engineering transformation was cited in industry case studies as one of the first globally at its maturity level, and the only one achieved fully virtually during COVID-19.</p>
+            <div class="card discipline">
+                <div class="discipline-num">06 / ENTERPRISE</div>
+                <h3 class="discipline-name">Enterprise Functions</h3>
+                <p class="discipline-desc">HR; InfoSec; Finance; Compliance; IT Ops; Facilities and Logistics.</p>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<div class="divider"></div>
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience" class="section">
+        <div class="story-grid">
+            <aside class="story-aside">
+                <div class="section-eyebrow">Career Summary</div>
+                <h2 class="section-title">Experience &amp; Education</h2>
+                <p class="section-lead">Three decades scaling engineering centres, insurance platforms and global technology delivery.</p>
+                <div class="story-rail" id="story-rail" aria-live="polite">
+                    <div class="story-step-meta">
+                        <span id="story-step-index">Chapter 01 / 05</span>
+                        <span id="story-step-period">Apr 2025 – Present</span>
+                    </div>
+                    <div class="story-step-title" id="story-step-title">Independent Board &amp; Executive Advisory</div>
+                    <div class="story-progress-track"><div class="story-progress-fill" id="story-progress-fill"></div></div>
+                </div>
+            </aside>
 
-<section id="thought-leadership">
-    <div class="section-wrap">
-        <div class="section-label">Thought Leadership</div>
-        <h2 class="section-title">Articles &amp; Speaking</h2>
-        <p class="section-desc">Articles published on LinkedIn, and recent panels and forums.</p>
+            <div>
+                <div class="timeline" id="story-timeline">
+            <article class="card card-highlight timeline-item">
+                <div>
+                    <div class="exp-period">Apr 2025 – Present</div>
+                    <div class="exp-org">Independent Board &amp; Executive Advisory</div>
+                </div>
+                <div>
+                    <h3 class="exp-role">Strategic Consultant &amp; Advisor — AI Platforms, Agentic AI &amp; Enterprise Transformation</h3>
+                    <p class="exp-summary">
+                        Advises enterprises, private equity firms and startups on product strategy, AI and Agentic AI
+                        adoption, enterprise architecture, data strategy, technology due diligence, M&amp;A and GCC
+                        strategy across Banking, Insurance, Manufacturing, EdTech, Healthcare and Logistics.
+                    </p>
+                </div>
+            </article>
 
-        <p style="font-weight:700;color:var(--text);margin-bottom:1rem">Articles</p>
-        <div class="writing-grid fade-in">
-            <a href="https://www.linkedin.com/pulse/evolution-technology-insurance-some-challenges-2026-gollapudi-ye6qc" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Jan 2026</span>
-                <span class="writing-title">Evolution of Technology in Insurance: Some Challenges and Opportunities in 2026</span>
-                <span class="writing-date">Where insurance stands in 2026, and the challenges and opportunities technology brings.</span>
-            </a>
-            <a href="https://www.linkedin.com/pulse/evolution-programming-languages-assembly-language-genai-gollapudi-za1nc" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Mar 2024</span>
-                <span class="writing-title">Evolution of Programming Languages (Assembly language to GenAI algorithms): Continued Abstraction for ease of use</span>
-                <span class="writing-date">How abstraction has improved over the years, from assembly language to GenAI algorithms.</span>
-            </a>
-            <a href="https://www.linkedin.com/pulse/generative-ai-enterprise-architecture-alignment-gollapudi" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Sep 2023</span>
-                <span class="writing-title">Generative AI and Enterprise Architecture Alignment</span>
-                <span class="writing-date">Generative AI and enterprise architecture alignment is an evolving field of consideration for businesses.</span>
-            </a>
-            <a href="https://www.linkedin.com/pulse/importance-data-strategy-organisations-implementing-ai-gollapudi" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Sep 2023</span>
-                <span class="writing-title">Importance of Data Strategy for Organisations in Implementing Generative AI</span>
-                <span class="writing-date">In enterprises, GenAI can augment decision-making and aid human decision-makers, if the data strategy is right.</span>
-            </a>
-            <a href="https://www.linkedin.com/pulse/collaborative-approach-implementing-generative-ai-gollapudi" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Sep 2023</span>
-                <span class="writing-title">Collaborative Approach in Implementing Generative AI Solutions</span>
-                <span class="writing-date">How a collaborative approach can be employed for the implementation of Generative AI solutions.</span>
-            </a>
-            <a href="https://www.linkedin.com/pulse/generative-ai-opportunity-enhancement-madhusudhana-rao-gollapudi" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Aug 2023</span>
-                <span class="writing-title">Generative AI — An Opportunity for Enhancement</span>
-                <span class="writing-date">Generative AI will be, already is, the most significant global disruptive force.</span>
-            </a>
-            <a href="https://www.linkedin.com/pulse/concept-co-creation-building-digital-solutions-cost-gollapudi" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Mar 2023</span>
-                <span class="writing-title">Concept of 'Co-Creation' in building 'Digital Solutions' to enhance revenue at optimal cost</span>
-                <span class="writing-date">Co-creating digital solutions to enable growth for organisations, drawing on experience since the early 1990s.</span>
-            </a>
+            <article class="card card-highlight timeline-item">
+                <div>
+                    <div class="exp-period">Nov 2010 – Feb 2025</div>
+                    <div class="exp-org">Capita plc<br>Director → Senior Director → Managing Director</div>
+                </div>
+                <div>
+                    <h3 class="exp-role">Managing Director &amp; Technology Leader — Digital Development Centre</h3>
+                    <p class="exp-summary">
+                        Led product engineering, product strategy, GTM, P&amp;L, AI adoption and GCC growth, growing the
+                        centre from 25 to 1,800+ professionals across Europe (including UK, Ireland and Poland), India,
+                        South Africa and the Middle East.
+                    </p>
+                    <ul class="exp-bullets">
+                        <li>Built technology centres from the ground up for leading insurers (Prudential, Zurich, Phoenix, Aviva, Royal London, Friends Life), growing from 15 to 200+ professionals with governance and engineering practices recognised year after year.</li>
+                        <li>Led co-development of a UK Insurance ERP with Mastek that became the Majesco Insurance Platform, now a Top 10 policy administration solution.</li>
+                        <li>Established CoEs across Automation, Front-End, Middleware, Domain, Testing, Architecture, Mobile, UX, Open Source, Data, APIs, Innovation and AI, including an API CoE and internal technology marketplace.</li>
+                        <li>Rolled out AI across operations (voice and chat assistants, knowledge management, customer service) and the SDLC; built an AI team in partnership with Microsoft and pioneered GitHub Copilot adoption.</li>
+                        <li>Documented in <a href="https://www.isaca.org/resources/case-studies/capita" target="_blank" rel="noopener">ISACA's CMMI case study of Capita</a>: the centre achieved CMMI Maturity Level 5 (DEV) in 2020 under a “VirtualFirst” appraisal, with customer NPS of +75/+95 and employee eNPS rising from 17 to +28.</li>
+                        <li>Aligned Business, Product, Engineering and Architecture via Leadership Ignite Workshops across schools, payments, mortgages, workforce management, travel, housing, utilities, justice and insurance.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card timeline-item">
+                <div>
+                    <div class="exp-period">Mar 2005 – Oct 2010</div>
+                    <div class="exp-org">Mphasis (An HP Company)<br>Group Manager · AIG Europe Leader</div>
+                </div>
+                <div>
+                    <h3 class="exp-role">Location Leader, Country Manager &amp; Director on the Board (Ireland)</h3>
+                    <p class="exp-summary">
+                        Led product engineering, digital transformation and business architecture for AIG Europe and
+                        Amgen Biotech, managing CoEs and programmes worth over US$170M across Europe and India. As Board
+                        Director of Mphasis Ireland, drove governance and executive relationships. Delivered ERP workflow
+                        automation for underwriting (UK, Western Europe) and the “Direct Marketing Web” Accident &amp;
+                        Health platform (Germany, Netherlands, Austria).
+                    </p>
+                    <ul class="exp-bullets">
+                        <li>ITSM Leadership (Amgen): Established ITIL V3-aligned ITSM across India, US and Netherlands, governing 24×7 L1/L2/L3 support, service management processes, SLAs and escalations; strengthened service reliability, resolution, accountability, operational control and stakeholder trust through transparent governance and reporting.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="card timeline-item">
+                <div>
+                    <div class="exp-period">Mar 2001 – Feb 2005</div>
+                    <div class="exp-org">Lumley Technologies / HPS (HCL Perot Systems)</div>
+                </div>
+                <div>
+                    <h3 class="exp-role">Lead Functional Architect</h3>
+                    <p class="exp-summary">
+                        Led functional architecture and product design for core insurance platforms (policy
+                        administration, underwriting, claims, finance, treasury, reinsurance) across Australia, New
+                        Zealand and Malaysia.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card timeline-item">
+                <div>
+                    <div class="exp-period">Feb 1993 – Mar 2001</div>
+                    <div class="exp-org">Life Insurance Corporation of India</div>
+                </div>
+                <div>
+                    <h3 class="exp-role">Techno-Functional Leader</h3>
+                    <p class="exp-summary">
+                        Managed the end-to-end Life Insurance operations lifecycle. Initiated, designed, developed and
+                        implemented programmes to optimise processes and drive operational efficiencies across
+                        underwriting, finance, reporting, policy administration and Management Information Systems (MIS).
+                    </p>
+                </div>
+            </article>
         </div>
 
-        <p style="font-weight:700;color:var(--text);margin:2.5rem 0 1rem">Speaking &amp; Panels</p>
-        <div class="writing-grid fade-in">
-            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_genai-aws-pacewisdom-share-7501252572909883392-xJTO/" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Sep 2026 · Bengaluru</span>
-                <span class="writing-title">Building Production-Ready GenAI on AWS — Leadership Panel</span>
-                <span class="writing-date">Panel speaker at the Pace Wisdom / AWS event at The Ritz-Carlton, Bengaluru: “How do you decide whether a GenAI use case is ready to move forward?”</span>
-            </a>
-            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_emergetech2026-ugcPost-7434876061722660864-PnWl/" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Feb–Mar 2026 · Jaipur</span>
-                <span class="writing-title">EmergeTech 2026 — Panel Moderator</span>
-                <span class="writing-date">Moderated “Intelligence at Scale: How GenAI &amp; Agentic AI are Rewriting Enterprise Value”, with CTOs and CIOs from Capgemini, Starbucks India, Cadila Pharmaceuticals and Dr. Batra's Group.</span>
-            </a>
-            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_i-was-pleased-to-participate-in-the-invite-only-ugcPost-7430625817145196544-WH06/" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · Feb 2026 · Hyderabad</span>
-                <span class="writing-title">GCC Vantage Leadership Forum — Speaker</span>
-                <span class="writing-date">Speaker at the invite-only forum on “AI for Enterprise Value: How GCCs Become Stakeholders” — how GCCs transition from passive service providers to AI-driven innovation powerhouses.</span>
-            </a>
-            <a href="https://www.linkedin.com/posts/rethinkhrconclave-trusttechtalent-hrinnovation-ugcPost-7207349802987069440-AG3D/" target="_blank" rel="noopener" class="writing-card" style="text-decoration:none">
-                <span class="writing-pub">LinkedIn · May 2024 · Pune</span>
-                <span class="writing-title">Rethink HR Conclave 2024 — Speaker</span>
-                <span class="writing-date">Shared his vision on how “Trust, Technology, and Talent” will shape the future of HR practices, and the importance of the ethical use of technology.</span>
-            </a>
-        </div>
-    </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="experience">
-    <div class="section-wrap">
-        <div class="section-label">Career Summary</div>
-        <h2 class="section-title">Experience &amp; Education</h2>
-
-        <div class="pub-list fade-in">
-            <div class="pub-card">
-                <div class="pub-header">
-                    <span class="pub-title">Strategic Consultant &amp; Advisor — AI Platforms, Agentic AI &amp; Enterprise Transformation</span>
-                    <span class="pub-year">Apr 2025 – Present</span>
-                </div>
-                <p class="pub-abstract">Advises enterprises, private equity firms and startups on product strategy, AI and Agentic AI adoption, enterprise architecture, data strategy, technology due diligence, M&amp;A and GCC strategy across Banking, Insurance, Manufacturing, EdTech, Healthcare and Logistics.</p>
+        <div class="card edu-bar" aria-label="Education">
+            <div class="edu-item">
+                <div class="edu-label">Education</div>
+                <div class="edu-title">MBA — Operations Management</div>
             </div>
-
-            <div class="pub-card">
-                <div class="pub-header">
-                    <span class="pub-title">Managing Director &amp; Technology Leader — Digital Development Centre</span>
-                    <span class="pub-year">Nov 2010 – Feb 2025</span>
-                </div>
-                <div class="pub-authors">Capita plc · Director → Senior Director → Managing Director</div>
-                <p class="pub-abstract">Led product engineering, product strategy, GTM, P&amp;L, AI adoption and GCC growth, growing the centre from 25 to 1,800+ professionals across Europe (including UK, Ireland and Poland), India, South Africa and the Middle East.</p>
-                <p class="pub-abstract">◆ Built technology centres from the ground up for leading insurers (Prudential, Zurich, Phoenix, Aviva, Royal London, Friends Life), growing from 15 to 200+ professionals with governance and engineering practices recognised year after year.</p>
-                <p class="pub-abstract">◆ Led co-development of a UK Insurance ERP with Mastek that became the Majesco Insurance Platform, now a Top 10 policy administration solution.</p>
-                <p class="pub-abstract">◆ Established CoEs across Automation, Front-End, Middleware, Domain, Testing, Architecture, Mobile, UX, Open Source, Data, APIs, Innovation and AI, including an API CoE and internal technology marketplace.</p>
-                <p class="pub-abstract">◆ Rolled out AI across operations (voice and chat assistants, knowledge management, customer service) and the SDLC; built an AI team in partnership with Microsoft and pioneered GitHub Copilot adoption.</p>
-                <p class="pub-abstract">◆ Documented in <a href="https://www.isaca.org/resources/case-studies/capita" target="_blank" rel="noopener" style="color:var(--accent)">ISACA's CMMI case study of Capita</a>: the centre achieved CMMI Maturity Level 5 (DEV) in 2020 under a “VirtualFirst” appraisal, with customer NPS of +75/+95 and employee eNPS rising from 17 to +28.</p>
-                <p class="pub-abstract">◆ Aligned Business, Product, Engineering and Architecture via Leadership Ignite Workshops across schools, payments, mortgages, workforce management, travel, housing, utilities, justice and insurance.</p>
+            <div class="edu-item">
+                <div class="edu-label">Education</div>
+                <div class="edu-title">PG — Business Analytics &amp; BI</div>
             </div>
-
-            <div class="pub-card">
-                <div class="pub-header">
-                    <span class="pub-title">Location Leader, Country Manager &amp; Director on the Board (Ireland)</span>
-                    <span class="pub-year">Mar 2005 – Oct 2010</span>
-                </div>
-                <div class="pub-authors">Mphasis (An HP Company) · Group Manager · Analysis &amp; Implementation Leader (AIG Europe)</div>
-                <p class="pub-abstract">Led product engineering, digital transformation and business architecture for AIG Europe and Amgen Biotech, managing CoEs and programmes worth over US$170M across Europe and India. As Board Director of Mphasis Ireland, drove governance and executive relationships. Delivered ERP workflow automation for underwriting (UK, Western Europe) and the “Direct Marketing Web” Accident &amp; Health platform (Germany, Netherlands, Austria).</p>
-                <p class="pub-abstract">◆ ITSM Leadership (Amgen): Established ITIL V3-aligned ITSM across India, US and Netherlands, governing 24×7 L1/L2/L3 support, service management processes, SLAs and escalations; strengthened service reliability, resolution, accountability, operational control and stakeholder trust through transparent governance and reporting.</p>
-            </div>
-
-            <div class="pub-card">
-                <div class="pub-header">
-                    <span class="pub-title">Lead Functional Architect</span>
-                    <span class="pub-year">Mar 2001 – Feb 2005</span>
-                </div>
-                <div class="pub-authors">Lumley Technologies / HPS (HCL Perot Systems)</div>
-                <p class="pub-abstract">Led functional architecture and product design for core insurance platforms (policy administration, underwriting, claims, finance, treasury, reinsurance) across Australia, New Zealand and Malaysia.</p>
-            </div>
-
-            <div class="pub-card">
-                <div class="pub-header">
-                    <span class="pub-title">Techno-Functional Leader</span>
-                    <span class="pub-year">Feb 1993 – Mar 2001</span>
-                </div>
-                <div class="pub-authors">Life Insurance Corporation of India</div>
-                <p class="pub-abstract">Managed the end-to-end Life Insurance operations lifecycle. He also initiated, designed, developed and implemented programmes to optimise processes and drive operational efficiencies across underwriting, finance, reporting, policy administration and Management Information Systems (MIS).</p>
+            <div class="edu-item">
+                <div class="edu-label">Education</div>
+                <div class="edu-title">Graduate — Computer Science</div>
             </div>
         </div>
-
-        <div style="height:2.5rem"></div>
-
-        <div class="exp-list fade-in">
-            <div class="exp-item">
-                <div class="exp-body">
-                    <div class="exp-title">MBA — Operations Management</div>
-                </div>
-                <span class="exp-type exp-type-edu">Education</span>
-            </div>
-            <div class="exp-item">
-                <div class="exp-body">
-                    <div class="exp-title">PG — Business Analytics &amp; BI</div>
-                </div>
-                <span class="exp-type exp-type-edu">Education</span>
-            </div>
-            <div class="exp-item">
-                <div class="exp-body">
-                    <div class="exp-title">Graduate — Computer Science</div>
-                </div>
-                <span class="exp-type exp-type-edu">Education</span>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<div class="divider"></div>
+    <!-- INSIGHTS -->
+    <section id="insights" class="section">
+        <div class="story-grid">
+            <aside class="story-aside">
+                <div class="section-eyebrow">Thought Leadership</div>
+                <h2 class="section-title">Insights: Articles &amp; Speaking</h2>
+                <p class="section-lead">Articles published on LinkedIn, and recent leadership panels and forums.</p>
+                <div class="filter-tabs" role="tablist" aria-label="Filter insights">
+                    <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All (11)</button>
+                    <button type="button" class="filter-tab" data-filter="article" role="tab" aria-selected="false">Articles (7)</button>
+                    <button type="button" class="filter-tab" data-filter="speaking" role="tab" aria-selected="false">Speaking (4)</button>
+                </div>
+            </aside>
 
+            <div class="insights-list" id="writing-list">
+            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_genai-aws-pacewisdom-share-7501252572909883392-xJTO/" target="_blank" rel="noopener" class="card insight-item" data-kind="speaking">
+                <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">Sep 2026 · Bengaluru</span></div>
+                <div class="insight-title">Building Production-Ready GenAI on AWS — Leadership Panel</div>
+                <div class="insight-desc">Panel speaker at the Pace Wisdom / AWS event at The Ritz-Carlton, Bengaluru: “How do you decide whether a GenAI use case is ready to move forward?”</div>
+            </a>
 
+            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_emergetech2026-ugcPost-7434876061722660864-PnWl/" target="_blank" rel="noopener" class="card insight-item" data-kind="speaking">
+                <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">Feb–Mar 2026 · Jaipur</span></div>
+                <div class="insight-title">EmergeTech 2026 — Panel Moderator</div>
+                <div class="insight-desc">Moderated “Intelligence at Scale: How GenAI &amp; Agentic AI are Rewriting Enterprise Value”, with CTOs and CIOs from Capgemini, Starbucks India, Cadila Pharmaceuticals and Dr. Batra's Group.</div>
+            </a>
 
-<section id="contact">
-    <div class="section-wrap">
-        <div class="section-label">Contact</div>
-        <h2 class="section-title">Get in Touch</h2>
-        <p class="section-desc" style="margin-left:auto;margin-right:auto">
-            Open to advisory, board and consulting engagements on AI platforms, enterprise
-            transformation and GCC strategy.
-        </p>
+            <a href="https://www.linkedin.com/posts/madhusudhana-rao-gollapudi-28389711_i-was-pleased-to-participate-in-the-invite-only-ugcPost-7430625817145196544-WH06/" target="_blank" rel="noopener" class="card insight-item" data-kind="speaking">
+                <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">Feb 2026 · Hyderabad</span></div>
+                <div class="insight-title">GCC Vantage Leadership Forum — Speaker</div>
+                <div class="insight-desc">Speaker at the invite-only forum on “AI for Enterprise Value: How GCCs Become Stakeholders” — how GCCs transition from passive service providers to AI-driven innovation powerhouses.</div>
+            </a>
 
-        <div class="contact-links">
-            <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
+            <a href="https://www.linkedin.com/pulse/evolution-technology-insurance-some-challenges-2026-gollapudi-ye6qc" target="_blank" rel="noopener" class="card insight-item" data-kind="article">
+                <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Jan 2026</span></div>
+                <div class="insight-title">Evolution of Technology in Insurance: Some Challenges and Opportunities in 2026</div>
+                <div class="insight-desc">Where insurance stands in 2026, and the challenges and opportunities technology brings.</div>
+            </a>
+
+            <a href="https://www.linkedin.com/posts/rethinkhrconclave-trusttechtalent-hrinnovation-ugcPost-7207349802987069440-AG3D/" target="_blank" rel="noopener" class="card insight-item" data-kind="speaking">
+                <div class="insight-meta"><span class="insight-kind">Speaking</span><span class="insight-date">May 2024 · Pune</span></div>
+                <div class="insight-title">Rethink HR Conclave 2024 — Speaker</div>
+                <div class="insight-desc">Shared his vision on how “Trust, Technology, and Talent” will shape the future of HR practices, and the importance of the ethical use of technology.</div>
+            </a>
+
+            <a href="https://www.linkedin.com/pulse/evolution-programming-languages-assembly-language-genai-gollapudi-za1nc" target="_blank" rel="noopener" class="card insight-item" data-kind="article">
+                <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Mar 2024</span></div>
+                <div class="insight-title">Evolution of Programming Languages (Assembly language to GenAI algorithms): Continued Abstraction for ease of use</div>
+                <div class="insight-desc">How abstraction has improved over the years, from assembly language to GenAI algorithms.</div>
+            </a>
+
+            <a href="https://www.linkedin.com/pulse/generative-ai-enterprise-architecture-alignment-gollapudi" target="_blank" rel="noopener" class="card insight-item" data-kind="article">
+                <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Sep 2023</span></div>
+                <div class="insight-title">Generative AI and Enterprise Architecture Alignment</div>
+                <div class="insight-desc">Generative AI and enterprise architecture alignment is an evolving field of consideration for businesses.</div>
+            </a>
+
+            <a href="https://www.linkedin.com/pulse/importance-data-strategy-organisations-implementing-ai-gollapudi" target="_blank" rel="noopener" class="card insight-item" data-kind="article">
+                <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Sep 2023</span></div>
+                <div class="insight-title">Importance of Data Strategy for Organisations in Implementing Generative AI</div>
+                <div class="insight-desc">In enterprises, GenAI can augment decision-making and aid human decision-makers, if the data strategy is right.</div>
+            </a>
+
+            <a href="https://www.linkedin.com/pulse/collaborative-approach-implementing-generative-ai-gollapudi" target="_blank" rel="noopener" class="card insight-item" data-kind="article">
+                <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Sep 2023</span></div>
+                <div class="insight-title">Collaborative Approach in Implementing Generative AI Solutions</div>
+                <div class="insight-desc">How a collaborative approach can be employed for the implementation of Generative AI solutions.</div>
+            </a>
+
+            <a href="https://www.linkedin.com/pulse/generative-ai-opportunity-enhancement-madhusudhana-rao-gollapudi" target="_blank" rel="noopener" class="card insight-item" data-kind="article">
+                <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Aug 2023</span></div>
+                <div class="insight-title">Generative AI — An Opportunity for Enhancement</div>
+                <div class="insight-desc">Generative AI will be, already is, the most significant global disruptive force.</div>
+            </a>
+
+            <a href="https://www.linkedin.com/pulse/concept-co-creation-building-digital-solutions-cost-gollapudi" target="_blank" rel="noopener" class="card insight-item" data-kind="article">
+                <div class="insight-meta"><span class="insight-kind">Article</span><span class="insight-date">Mar 2023</span></div>
+                <div class="insight-title">Concept of 'Co-Creation' in building 'Digital Solutions' to enhance revenue at optimal cost</div>
+                <div class="insight-desc">Co-creating digital solutions to enable growth for organisations, drawing on experience since the early 1990s.</div>
+            </a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<footer>
-    © 2026 Madhusudhana Rao Gollapudi · madhugollapudi.com
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+        <div class="card card-highlight contact-banner">
+            <div>
+                <div class="section-eyebrow">Advisory &amp; Board</div>
+                <h2>Get in Touch</h2>
+                <p>
+                    Open to advisory, board and consulting engagements on AI platforms, enterprise transformation and GCC strategy.
+                </p>
+            </div>
+            <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener" class="btn btn-primary">Connect on LinkedIn ↗</a>
+        </div>
+    </section>
+</main>
+
+<footer class="container site-footer">
+    <span>© 2026 Madhusudhana Rao Gollapudi · madhugollapudi.com</span>
+    <a href="https://www.linkedin.com/in/madhusudhana-rao-gollapudi-28389711" target="_blank" rel="noopener">LinkedIn ↗</a>
 </footer>
 
 <script>
-    // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        themeToggle.textContent = savedTheme === 'light' ? '☀️' : '🌙';
+    const sunIcon = themeToggle.querySelector('.theme-icon-sun');
+    const moonIcon = themeToggle.querySelector('.theme-icon-moon');
+
+    function syncThemeUI(theme) {
+        const isLight = theme === 'light';
+        sunIcon.classList.toggle('hidden', isLight);
+        moonIcon.classList.toggle('hidden', !isLight);
+        const label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.setAttribute('title', label);
+        themeToggle.setAttribute('aria-pressed', String(isLight));
     }
+
+    syncThemeUI(document.documentElement.getAttribute('data-theme') || 'dark');
     themeToggle.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'light' ? 'dark' : 'light';
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        themeToggle.textContent = next === 'light' ? '☀️' : '🌙';
+        try { localStorage.setItem('theme', next); } catch {}
+        syncThemeUI(next);
     });
 
-    // Scroll progress + nav background
-    const navbar = document.getElementById('navbar');
-    const progress = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-        const st = window.scrollY;
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.width = (h > 0 ? (st / h) * 100 : 0) + '%';
-        navbar.style.background = st > 40 ? 'var(--nav-bg-scroll)' : 'var(--nav-bg)';
-    }, { passive: true });
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileClose = document.getElementById('mobile-drawer-close');
+    const setDrawer = (open) => {
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        mobileBtn.setAttribute('aria-expanded', String(open));
+    };
+    mobileBtn.addEventListener('click', () => setDrawer(true));
+    mobileClose.addEventListener('click', () => setDrawer(false));
+    mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) setDrawer(false);
+    });
 
-    // Mobile nav
-    const hamburger = document.getElementById('hamburger');
-    const mobileNav = document.getElementById('mobile-nav');
-    const mobileClose = document.getElementById('mobile-nav-close');
-    hamburger.addEventListener('click', () => mobileNav.classList.add('is-open'));
-    mobileClose.addEventListener('click', () => mobileNav.classList.remove('is-open'));
-    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('is-open')));
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const insightItems = document.querySelectorAll('#writing-list .insight-item');
+    filterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const filter = tab.dataset.filter;
+            filterTabs.forEach(t => {
+                const active = t === tab;
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', String(active));
+            });
+            insightItems.forEach(item => {
+                item.hidden = filter !== 'all' && item.dataset.kind !== filter;
+            });
+        });
+    });
 
-    // Fade in on scroll
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let scrollAnim = 0;
+    const cancelScrollAnim = () => {
+        if (scrollAnim) {
+            cancelAnimationFrame(scrollAnim);
+            scrollAnim = 0;
+        }
+    };
+    window.addEventListener('wheel', cancelScrollAnim, { passive: true });
+    window.addEventListener('touchstart', cancelScrollAnim, { passive: true });
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.getElementById(href.slice(1));
+            if (!target) return;
+            e.preventDefault();
+            if (reduceMotion.matches) {
+                target.scrollIntoView({ behavior: 'auto' });
+                history.replaceState(null, '', href);
+                return;
+            }
+            cancelScrollAnim();
+            target.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-revealed'));
+            const navHeight = document.querySelector('.navbar')?.offsetHeight || 64;
+            const startY = window.scrollY;
+            const targetY = href === '#top'
+                ? 0
+                : Math.max(0, target.getBoundingClientRect().top + startY - navHeight - 8);
+            const dist = targetY - startY;
+            const duration = Math.min(540, Math.max(280, Math.abs(dist) * 0.24));
+            const startTime = performance.now();
+            const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
+
+            const step = (now) => {
+                const progress = Math.min(1, (now - startTime) / duration);
+                window.scrollTo({ top: startY + dist * easeOutQuart(progress), left: 0, behavior: 'instant' });
+                if (progress < 1) {
+                    scrollAnim = requestAnimationFrame(step);
+                } else {
+                    scrollAnim = 0;
+                    history.replaceState(null, '', href);
+                }
+            };
+            scrollAnim = requestAnimationFrame(step);
+        });
+    });
+
+    // Editorial scroll reveals, portrait depth scrubbing & sticky chapter storytelling
+    (() => {
+        const revealGroups = [
+            '.section > .section-eyebrow, .section > .section-title, .section > .section-lead, .story-aside',
+            '.impact-bento .impact-card',
+            '.profile-card, .reach-card',
+            '.leadership-grid .discipline',
+            '.timeline .timeline-item, .edu-bar',
+            '.insights-list .insight-item',
+            '.contact-banner'
+        ];
+        const allRevealEls = [];
+        revealGroups.forEach(selector => {
+            document.querySelectorAll(selector).forEach((el, idx) => {
+                if (!el.hasAttribute('data-reveal')) {
+                    const isStickyAside = el.classList.contains('story-aside');
+                    const isMedia = el.classList.contains('featured') || el.classList.contains('profile-card') || el.classList.contains('contact-banner') || (el.classList.contains('timeline-item') && el.classList.contains('card-highlight'));
+                    el.setAttribute('data-reveal', isStickyAside ? 'fade' : (isMedia ? 'media' : 'up'));
+                }
+                el.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 220)}ms`);
+                allRevealEls.push(el);
+            });
+        });
+
+        const chapters = [...document.querySelectorAll('#story-timeline .timeline-item')];
+        const stepIndex = document.getElementById('story-step-index');
+        const stepPeriod = document.getElementById('story-step-period');
+        const stepTitle = document.getElementById('story-step-title');
+        const progressFill = document.getElementById('story-progress-fill');
+        const portraitCard = document.querySelector('.portrait-card');
+        const portraitImg = portraitCard?.querySelector('img');
+
+        function setChapter(activeIdx) {
+            if (!chapters.length || !stepIndex) return;
+            const total = chapters.length;
+            const idx = Math.max(0, Math.min(total - 1, activeIdx));
+            const current = chapters[idx];
+            chapters.forEach((item, i) => item.classList.toggle('is-active', i === idx));
+            stepIndex.textContent = `Chapter ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+            stepPeriod.textContent = current.querySelector('.exp-period')?.textContent || '';
+            stepTitle.textContent = current.querySelector('.exp-org')?.innerText.replace(/\n+/g, ' · ') || '';
+            if (progressFill) {
+                progressFill.style.setProperty('--story-progress', `${Math.round(((idx + 1) / total) * 100)}%`);
+            }
+        }
+        setChapter(0);
+
+        if (reduceMotion.matches) {
+            allRevealEls.forEach(el => el.classList.add('is-revealed'));
+            return;
+        }
+
+        if ('IntersectionObserver' in window) {
+            const revealObs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
+                        entry.target.classList.add('is-revealed');
+                        revealObs.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+            allRevealEls.forEach(el => revealObs.observe(el));
+        } else {
+            allRevealEls.forEach(el => el.classList.add('is-revealed'));
+        }
+
+        let ticking = false;
+        function updateOnScroll() {
+            ticking = false;
+            const vh = window.innerHeight || 800;
+
+            // Subtle scroll-linked depth on portrait inside its overflow frame
+            if (portraitCard && portraitImg) {
+                const rect = portraitCard.getBoundingClientRect();
+                if (rect.bottom > 0 && rect.top < vh) {
+                    const t = Math.max(0, Math.min(1, (140 - rect.top) / (rect.height + 240)));
+                    portraitImg.style.setProperty('--portrait-scale', (1 + t * 0.045).toFixed(4));
+                    portraitImg.style.setProperty('--portrait-y', `${(-t * 8).toFixed(2)}px`);
+                }
+            }
+
+            // Update sticky career chapter closest to upper-middle reading band
+            if (chapters.length) {
+                const readingLine = vh * 0.38;
+                let activeIdx = 0;
+                for (let i = 0; i < chapters.length; i++) {
+                    if (chapters[i].getBoundingClientRect().top <= readingLine) {
+                        activeIdx = i;
+                    }
+                }
+                setChapter(activeIdx);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateOnScroll);
+            }
+        }, { passive: true });
+        updateOnScroll();
+    })();
 </script>
 
 </body>
